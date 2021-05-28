@@ -8,11 +8,11 @@ All game state is held in one single state object defined by a struct. This stat
 
  ```c++
 class View {
-    void Draw(const State& state) = 0;
+    virtual void Draw(const State& state) = 0;
 }
 ```
 
-State can only be updated by the reducer(s). A recuder takes in a state object, makes changes and then returns a modified version of that object. This state change would be defined by an action. Each time a controller of the game needs to change the game state it would "dispatch" an action to the reducer making that change. These controller methods would read the polled events that would be coming from SFML.
+The state can only be updated by the reducer(s). A reducer takes in a state object, makes changes and then returns a modified version of that object. This state change would be defined by action. Each time a controller of the game needs to change the game state it would "dispatch" an action to the reducer making that change. These controller methods would read the polled events that would be coming from SFML.
 
 ```c++
 class Controller {
@@ -20,6 +20,20 @@ class Controller {
         this.reducer.Dispatch(new Action());
     } 
 }
+
+class Reducer {
+    void Dispatch(Action& action) {
+        if (action.type == PlayerMovement) {
+            state.players[0].SetVelocity(new sf::Vector2i(x, y));
+        }
+    }
+}
+
+Reducer r = new Reducer();
+
+std::for_each(controllers.begin(), controllers.end(), [Reducer& r](Controller& controller) { 
+    controller.HandleEvent(r.GetState()) 
+})
 
 ```
 
