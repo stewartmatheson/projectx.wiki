@@ -50,7 +50,7 @@ Note here the clear execution order for each frame. First, we handle input, seco
 ## Update
 Under this programming model, the update would be handled by actions that would be defined to take in a state object, make changes to it to produce a different state. Dispatching actions should always be handed to controllers. Views should never dispatch actions.
 
-```
+```c++
 class Reducer {
 
     void reduce(State& state, const Action& action) {
@@ -58,6 +58,7 @@ class Reducer {
     }
 
 }
+```
 
 ## Issues and Questions
 
